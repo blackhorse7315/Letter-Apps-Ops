@@ -83,6 +83,17 @@ html,body{width:210mm!important;background:white!important;overflow:visible!impo
 @media print {
   #paper #pSubject, #paper #pDestination {text-align:justify!important;text-align-last:left!important;white-space:pre-line!important;}
 }
+</style><style id="sticky-header-v21">
+@media screen {
+ html, body { overflow-x: clip !important; }
+ body > header.top { position: sticky; top: 0; z-index: 1000; box-shadow: 0 3px 12px #10284933; }
+ @media (max-width:700px) {
+ body > header.top { padding: 10px 12px; }
+ body > header.top .buttons { display:flex; flex-wrap:nowrap; gap:6px; margin-top:8px; }
+ body > header.top .buttons .btn { flex:1 1 auto; min-width:0; padding:9px 5px; font-size:11px; white-space:nowrap; }
+ }
+}
+@media print { body > header.top { display:none !important; position:static !important; } }
 </style></head><body class="app-dashboard">
 <header class="top"><div><h1>TRANSWISATA <span style="font-weight:400">| Official Letter Generator</span></h1><small>PT. Transwisata Prima Aviation · Surat resmi A4 portrait</small></div><div class="buttons"><button class="btn" onclick="showDashboard()">Dashboard</button><button class="btn secondary" onclick="saveDraft()">Simpan Draft</button><button class="btn primary" onclick="printLetter()">Print / Save PDF</button></div></header>
 <section id="dashboard" class="dashboard"><div class="dashHeading"><div><h2>Arsip Surat Resmi</h2><p>Daftar surat yang tersimpan di Database. Pilih surat untuk melihat, mengedit, atau menyalinnya.</p></div><button class="btn primary" onclick="newLetter()">+ Buat Surat Baru</button></div><div class="panel"><div class="dashSearch"><input id="searchLetters" placeholder="Cari nomor surat, perihal, atau pembuat..." oninput="renderHistory()"><button class="btn" onclick="refreshCloudHistory()">Refresh</button></div><div id="dashboardHistory" class="dashboardHistory">Menghubungkan ke Firebase...</div></div></section>
